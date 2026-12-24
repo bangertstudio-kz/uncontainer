@@ -1,5 +1,6 @@
 /// The outcome for one file.
 class Conversion {
+  /// Creates the outcome from the new [source] and the [findings].
   const Conversion({required this.source, required this.findings});
 
   /// The new source, not formatted.
@@ -8,6 +9,7 @@ class Conversion {
   /// What was found in the file, in reading order.
   final List<Finding> findings;
 
+  /// Whether at least one finding was converted.
   bool get hasChanges => findings.any((finding) => finding.converted);
 }
 
@@ -28,7 +30,10 @@ class Finding {
     : converted = false,
       message = reason;
 
+  /// The line of the place in the original source, counted from 1.
   final int line;
+
+  /// Whether the place was rewritten rather than skipped.
   final bool converted;
 
   /// The new widgets, or why there are none.

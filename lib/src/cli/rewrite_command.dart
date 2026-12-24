@@ -10,13 +10,17 @@ import 'report.dart';
 
 /// A command line tool that rewrites Dart files.
 class RewriteCommand {
+  /// Creates a command that passes every resolved file to `rewrite`.
   const RewriteCommand({
     required this.name,
     required this.description,
     required this._rewrite,
   });
 
+  /// The name of the executable, as shown in the usage.
   final String name;
+
+  /// What the tool does, the first line of the usage.
   final String description;
   final Conversion Function(ResolvedUnitResult unit) _rewrite;
 

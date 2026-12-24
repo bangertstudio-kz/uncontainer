@@ -1,3 +1,6 @@
+/// The analyzer plugin that flags replaceable `Container`s and fixes them.
+library;
+
 import 'package:analysis_server_plugin/plugin.dart';
 import 'package:analysis_server_plugin/registry.dart';
 

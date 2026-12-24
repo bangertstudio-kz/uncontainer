@@ -12,8 +12,10 @@ typedef _Edit = ({int offset, int end, String text});
 ///
 /// Subclasses decide in [visitInstanceCreationExpression] what to [replace].
 abstract class SourceRewriter extends RecursiveAstVisitor<void> {
+  /// Creates a rewriter for [file].
   SourceRewriter(this.file);
 
+  /// The file to rewrite.
   final DartFile file;
   final _findings = <Finding>[];
   var _edits = <_Edit>[];
@@ -21,15 +23,20 @@ abstract class SourceRewriter extends RecursiveAstVisitor<void> {
   /// The Flutter widgets this rewriter looks for.
   Set<String> get widgets;
 
+  /// Rewrites the whole [file] and returns its new source with the findings.
+  ///
+  /// Call it once: the findings add up.
   Conversion convert() => Conversion(
     source: _render(file.root, 0, file.content.length),
     findings: _findings,
   );
 
+  /// Puts [text] in the place of [node].
   @protected
   void replace(AstNode node, String text) =>
       _edits.add((offset: node.offset, end: node.end, text: text));
 
+  /// Adds [finding] to the outcome.
   @protected
   void report(Finding finding) => _findings.add(finding);
 
@@ -42,6 +49,8 @@ abstract class SourceRewriter extends RecursiveAstVisitor<void> {
     super.visitMethodInvocation(node);
   }
 
+  /// Reports [node] as skipped because [name] is not resolved, if [name] is one
+  /// of the [widgets].
   @protected
   void reportUnresolved(String name, AstNode node) {
     if (!widgets.contains(name)) return;

@@ -7,6 +7,9 @@ import 'package:analyzer/diagnostic/diagnostic.dart';
 
 /// The questions the converter asks about a resolved file.
 class DartFile {
+  /// Creates a file from its parts.
+  ///
+  /// Without `diagnostics`, [hasErrorIn] is always false.
   const DartFile({
     required this.root,
     required this.content,
@@ -14,6 +17,7 @@ class DartFile {
     this._diagnostics = const [],
   });
 
+  /// Creates a file from the result of resolving it.
   DartFile.resolved(ResolvedUnitResult unit)
     : this(
         root: unit.unit,
@@ -22,14 +26,20 @@ class DartFile {
         diagnostics: unit.diagnostics,
       );
 
+  /// The syntax tree of the whole file.
   final CompilationUnit root;
+
+  /// The source text of the file.
   final String content;
   final TypeSystem _typeSystem;
   final List<Diagnostic> _diagnostics;
 
+  /// Whether the name of [path] ends like that of a generated file: `.g.dart` or
+  /// `.freezed.dart`.
   static bool isGenerated(String path) =>
       path.endsWith('.g.dart') || path.endsWith('.freezed.dart');
 
+  /// The line on which [node] starts, counted from 1.
   int lineOf(AstNode node) => root.lineInfo.getLocation(node.offset).lineNumber;
 
   /// Whether an `// ignore:` on or above the line of [node], or an
@@ -54,6 +64,7 @@ class DartFile {
     return type == null || _typeSystem.isPotentiallyNullable(type);
   }
 
+  /// Whether a compile error starts inside [node].
   bool hasErrorIn(AstNode node) => _diagnostics.any(
     (diagnostic) =>
         diagnostic.severity == Severity.error &&
@@ -102,6 +113,7 @@ class DartFile {
   }
 }
 
+/// Access to the named arguments of a call.
 extension NamedArguments on ArgumentList {
   /// The named arguments by name.
   Map<String, Expression> get named => {
@@ -110,6 +122,7 @@ extension NamedArguments on ArgumentList {
   };
 }
 
+/// Recognizes the elements that Flutter declares.
 extension FlutterElement on Element? {
   /// Whether this is Flutter's own [name], not a namesake.
   bool isFlutter(String name) {
