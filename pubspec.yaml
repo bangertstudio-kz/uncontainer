@@ -1,0 +1,35 @@
+name: uncontainer
+description: >-
+  Rewrites every Flutter Container into only the widgets its arguments use:
+  SizedBox, Padding, ColoredBox, DecoratedBox, Align and so on. One command.
+version: 0.1.0
+
+homepage: https://github.com/bangertstudio-kz/uncontainer
+repository: https://github.com/bangertstudio-kz/uncontainer
+issue_tracker: https://github.com/bangertstudio-kz/uncontainer/issues
+
+topics:
+  - flutter
+  - container
+  - refactoring
+  - codemod
+  - cli
+
+environment:
+  sdk: ^3.13.0
+
+executables:
+  uncontainer:
+
+dependencies:
+  analysis_server_plugin: ^0.3.27
+  analyzer: ^14.8.0
+  analyzer_plugin: ^0.14.21
+  args: ^2.7.0
+  meta: ^1.16.0
+
+dev_dependencies:
+  analyzer_testing: ^0.4.6
+  lints: ^6.0.0
+  test: ^1.25.0
+  test_reflective_loader: ^0.6.0

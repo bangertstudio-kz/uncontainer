@@ -1,0 +1,14 @@
+name: uncontainer_example
+description: The same widgets before and after uncontainer.
+publish_to: none
+
+environment:
+  sdk: ^3.13.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter

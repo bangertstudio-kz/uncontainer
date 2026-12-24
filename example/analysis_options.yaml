@@ -1,0 +1,9 @@
+analyzer:
+  exclude:
+    - build/**
+plugins:
+  uncontainer:
+    path: ../
+    diagnostics:
+      replaceable_container: warning
+ 
